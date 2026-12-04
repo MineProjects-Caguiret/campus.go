@@ -129,7 +129,7 @@ class PlaceFormViewModel(
             (longitudeText.isNotEmpty() && longitude == null)
         ) {
             _uiState.update {
-                it.copy(errorMessage = "Ingresá coordenadas numéricas válidas.")
+                it.copy(errorMessage = "Enter valid numeric coordinates.")
             }
             return
         }
@@ -163,7 +163,7 @@ class PlaceFormViewModel(
                 _uiState.update {
                     it.copy(
                         errorMessage = exception.message
-                            ?: "No se pudo guardar el lugar."
+                            ?: "Unable to save the place."
                     )
                 }
             } finally {

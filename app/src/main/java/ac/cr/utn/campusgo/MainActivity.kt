@@ -98,7 +98,7 @@ class MainActivity : AppCompatActivity() {
             } catch (exception: SecurityException) {
                 Toast.makeText(
                     this,
-                    "No se pudo conservar el acceso a la imagen.",
+                    getString(R.string.error_image_permission),
                     Toast.LENGTH_LONG
                 ).show()
             }
@@ -115,7 +115,7 @@ class MainActivity : AppCompatActivity() {
             } catch (exception: Exception) {
                 Toast.makeText(
                     this,
-                    exception.message ?: "No se pudo guardar la fotografía.",
+                    exception.message ?: getString(R.string.error_save_photo),
                     Toast.LENGTH_LONG
                 ).show()
             }
@@ -166,7 +166,7 @@ class MainActivity : AppCompatActivity() {
 
         val toolbar = MaterialToolbar(this).apply {
             title = "CampusGo"
-            subtitle = "Explorá los servicios de tu campus"
+            subtitle = getString(R.string.toolbar_subtitle)
             setTitleTextColor(Color.WHITE)
             setSubtitleTextColor(Color.parseColor("#D5E7ED"))
             setBackgroundColor(getColor(R.color.campus_navy))
@@ -188,7 +188,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         val searchLabel = TextView(this).apply {
-            text = "BUSCAR LUGARES"
+            text = getString(R.string.search_section)
             textSize = 12f
             typeface = android.graphics.Typeface.DEFAULT_BOLD
             setTextColor(getColor(R.color.campus_text_secondary))
@@ -204,7 +204,7 @@ class MainActivity : AppCompatActivity() {
         )
 
         searchInput = EditText(this).apply {
-            hint = "Nombre, edificio o servicio..."
+            hint = getString(R.string.search_hint)
             setSingleLine(true)
             textSize = 15f
             setTextColor(getColor(R.color.campus_text_primary))
@@ -229,7 +229,7 @@ class MainActivity : AppCompatActivity() {
         )
 
         val categoryLabel = TextView(this).apply {
-            text = "CATEGORÍA"
+            text = getString(R.string.category_label)
             textSize = 12f
             typeface = android.graphics.Typeface.DEFAULT_BOLD
             setTextColor(getColor(R.color.campus_text_secondary))
@@ -275,7 +275,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         val sectionTitle = TextView(this).apply {
-            text = "Lugares del campus"
+            text = getString(R.string.places_title)
             textSize = 21f
             typeface = android.graphics.Typeface.DEFAULT_BOLD
             setTextColor(getColor(R.color.campus_navy))
@@ -310,7 +310,7 @@ class MainActivity : AppCompatActivity() {
         )
 
         emptyMessage = TextView(this).apply {
-            text = "Todavía no hay lugares registrados.\nAgregá el primero para comenzar."
+            text = getString(R.string.empty_places)
             textSize = 14f
             gravity = Gravity.CENTER
             setTextColor(getColor(R.color.campus_text_secondary))
@@ -358,7 +358,7 @@ class MainActivity : AppCompatActivity() {
             null,
             com.google.android.material.R.attr.materialButtonStyle
         ).apply {
-            text = "＋  Agregar lugar"
+            text = getString(R.string.add_place)
             textSize = 16f
             isAllCaps = false
             cornerRadius = dp(14)
@@ -643,14 +643,15 @@ class MainActivity : AppCompatActivity() {
 
     private fun confirmDelete(place: Place) {
         AlertDialog.Builder(this)
-            .setTitle("Eliminar lugar")
-            .setMessage("¿Deseás eliminar \"${place.name}\"?")
-            .setNegativeButton("Cancelar", null)
-            .setPositiveButton("Eliminar") { _, _ ->
+            .setTitle(R.string.confirm_delete_title)
+            .setMessage(getString(R.string.confirm_delete_message, place.name))
+            .setNegativeButton(R.string.action_cancel, null)
+            .setPositiveButton(R.string.action_delete) { _, _ ->
                 viewModel.deletePlace(place.id)
             }
             .show()
     }
+
 
     private fun openMap(place: Place) {
         val latitude = place.latitude ?: return
@@ -664,7 +665,7 @@ class MainActivity : AppCompatActivity() {
         } catch (_: ActivityNotFoundException) {
             Toast.makeText(
                 this,
-                "No hay una aplicación de mapas instalada.",
+                getString(R.string.error_maps_unavailable),
                 Toast.LENGTH_LONG
             ).show()
         }

@@ -1,4 +1,4 @@
-﻿package ac.cr.utn.campusgo.presentation
+package ac.cr.utn.campusgo.presentation
 
 import ac.cr.utn.campusgo.domain.entities.Place
 import ac.cr.utn.campusgo.domain.services.PlaceService
@@ -56,9 +56,9 @@ class PlacePresenter(
         try {
             action()
         } catch (exception: IllegalArgumentException) {
-            onError(exception.message ?: "Los datos ingresados no son válidos.")
+            onError(exception.message ?: "The entered data is invalid.")
         } catch (exception: Exception) {
-            onError(exception.message ?: "Ocurrió un error inesperado.")
+            onError(exception.message ?: "An unexpected error occurred.")
         }
     }
 }
