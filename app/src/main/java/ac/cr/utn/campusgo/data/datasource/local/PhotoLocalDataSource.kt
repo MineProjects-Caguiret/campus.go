@@ -23,7 +23,7 @@ class InternalPhotoLocalDataSource(
 
     private val directory = File(context.filesDir, "campusgo_photos").apply {
         if (!exists() && !mkdirs()) {
-            throw PhotoStorageException("No se pudo crear el directorio de fotografías.")
+            throw PhotoStorageException("Unable to create the photo directory.")
         }
     }
 
@@ -33,7 +33,7 @@ class InternalPhotoLocalDataSource(
         try {
             FileOutputStream(file).use { output ->
                 if (!bitmap.compress(Bitmap.CompressFormat.JPEG, 90, output)) {
-                    throw PhotoStorageException("No se pudo codificar la fotografía.")
+                    throw PhotoStorageException("Unable to encode the photo.")
                 }
                 output.fd.sync()
             }
@@ -41,7 +41,7 @@ class InternalPhotoLocalDataSource(
         } catch (exception: Exception) {
             file.delete()
             if (exception is PhotoStorageException) throw exception
-            throw PhotoStorageException("No se pudo guardar la fotografía.", exception)
+            throw PhotoStorageException("Unable to save the photo.", exception)
         }
     }
 
@@ -50,11 +50,11 @@ class InternalPhotoLocalDataSource(
 
         val file = File(requireNotNull(uri.path)).canonicalFile
         if (file.parentFile != directory.canonicalFile) {
-            throw PhotoStorageException("La fotografía no pertenece al almacenamiento de CampusGo.")
+            throw PhotoStorageException("The photo does not belong to CampusGo storage.")
         }
 
         if (file.exists() && !file.delete()) {
-            throw PhotoStorageException("No se pudo eliminar la fotografía.")
+            throw PhotoStorageException("Unable to delete the photo.")
         }
     }
 }

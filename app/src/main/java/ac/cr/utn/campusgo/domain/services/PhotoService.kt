@@ -11,7 +11,7 @@ class PhotoService(
 ) {
     fun save(bitmap: Bitmap): Uri {
         require(bitmap.width > 0 && bitmap.height > 0) {
-            "La fotografía no es válida."
+            "The photo is invalid."
         }
         return repository.save(bitmap)
     }
