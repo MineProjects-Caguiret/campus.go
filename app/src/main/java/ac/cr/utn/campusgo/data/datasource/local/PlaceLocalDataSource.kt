@@ -1,4 +1,4 @@
-﻿package ac.cr.utn.campusgo.data.datasource.local
+package ac.cr.utn.campusgo.data.datasource.local
 
 import ac.cr.utn.campusgo.domain.entities.Place
 import android.content.Context
@@ -43,7 +43,7 @@ class SharedPreferencesPlaceDataSource(context: Context) : PlaceLocalDataSource 
             }
             places
         } catch (exception: Exception) {
-            throw PlaceDataException("No se pudieron leer los lugares guardados.", exception)
+            throw PlaceDataException("Unable to read saved places.", exception)
         }
     }
 
@@ -69,12 +69,12 @@ class SharedPreferencesPlaceDataSource(context: Context) : PlaceLocalDataSource 
                 .commit()
 
             if (!saved) {
-                throw PlaceDataException("No se pudieron guardar los cambios.")
+                throw PlaceDataException("Unable to save changes.")
             }
         } catch (exception: PlaceDataException) {
             throw exception
         } catch (exception: Exception) {
-            throw PlaceDataException("Error al guardar los lugares.", exception)
+            throw PlaceDataException("Error saving places.", exception)
         }
     }
 }

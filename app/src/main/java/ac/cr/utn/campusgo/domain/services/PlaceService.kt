@@ -1,4 +1,4 @@
-﻿
+
 package ac.cr.utn.campusgo.domain.services
 
 import ac.cr.utn.campusgo.domain.entities.Place
@@ -15,28 +15,28 @@ class PlaceService(
         val normalizedName = place.name.trim()
 
         require(normalizedName.isNotEmpty()) {
-            "El nombre es obligatorio."
+            "The name is required."
         }
         require(normalizedName.length <= 80) {
-            "El nombre no puede superar 80 caracteres."
+            "The name cannot exceed 80 characters."
         }
         require(place.description.length <= 500) {
-            "La descripción no puede superar 500 caracteres."
+            "The description cannot exceed 500 characters."
         }
 
         val latitude = place.latitude
         val longitude = place.longitude
 
         require((latitude == null) == (longitude == null)) {
-            "Ingresá tanto la latitud como la longitud."
+            "Enter both latitude and longitude."
         }
 
         if (latitude != null && longitude != null) {
             require(latitude in -90.0..90.0) {
-                "La latitud debe estar entre -90 y 90."
+                "Latitude must be between -90 and 90."
             }
             require(longitude in -180.0..180.0) {
-                "La longitud debe estar entre -180 y 180."
+                "Longitude must be between -180 and 180."
             }
         }
 
@@ -60,7 +60,7 @@ class PlaceService(
 
     fun deletePlace(id: String) {
         require(id.isNotBlank()) {
-            "El identificador del lugar no es válido."
+            "The place ID is invalid."
         }
 
         val placeToDelete = repository.getAll()
